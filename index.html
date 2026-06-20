@@ -42,6 +42,7 @@
     font-size: 16px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    overflow-wrap: anywhere;
   }
 
   img, svg{ display:block; max-width:100%; }
@@ -149,6 +150,8 @@
     font-size: 0.82rem;
     color: var(--semolina-dim);
     white-space: nowrap;
+    min-width: 0;
+    overflow: hidden;
   }
   .status-badge .dot{
     width: 8px; height: 8px; border-radius: 50%;
@@ -157,6 +160,13 @@
   }
   .status-badge.is-open .dot{ background: var(--green); box-shadow: 0 0 0 3px rgba(108,127,92,0.25); }
   .status-badge.is-closed .dot{ background: var(--red-bright); box-shadow: 0 0 0 3px rgba(192,76,59,0.2); }
+  .status-detail{ color: var(--semolina-dim); }
+  @media (max-width: 700px){
+    .status-detail{ display: none; }
+  }
+  @media (max-width: 380px){
+    .status-badge{ display: none; }
+  }
 
   .nav-toggle{
     display: none;
@@ -443,7 +453,9 @@
       <a href="#find-us">Find us</a>
     </nav>
     <div class="header-actions">
-      <span class="status-badge" id="status-badge"><span class="dot"></span><span id="status-text">Checking hours…</span></span>
+      <span class="status-badge" id="status-badge" title="">
+        <span class="dot"></span><span id="status-text">Checking…</span><span class="status-detail" id="status-detail"></span>
+      </span>
       <a class="btn btn-call" href="tel:+61296379635">Call</a>
       <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -698,18 +710,25 @@
 
     var badge = document.getElementById("status-badge");
     var text = document.getElementById("status-text");
+    var detail = document.getElementById("status-detail");
+
+    function setStatus(cls, main, detailText){
+      badge.className = "status-badge " + cls;
+      text.textContent = main;
+      detail.textContent = detailText ? (" · " + detailText) : "";
+      badge.title = detailText ? (main + " — " + detailText) : main;
+    }
 
     if (weekday === "Sat"){
-      badge.className = "status-badge is-closed";
-      text.textContent = "Closed today · opens tomorrow 9:00am";
+      setStatus("is-closed", "Closed today", "opens tomorrow 9:00am");
       return;
     }
     if (minutesNow >= openMin && minutesNow < closeMin){
-      badge.className = "status-badge is-open";
-      text.textContent = "Open now · until 9:30pm";
+      setStatus("is-open", "Open now", "until 9:30pm");
+    } else if (minutesNow < openMin){
+      setStatus("is-closed", "Closed", "opens 9:00am");
     } else {
-      badge.className = "status-badge is-closed";
-      text.textContent = minutesNow < openMin ? "Closed · opens 9:00am" : "Closed · opens 9:00am tomorrow";
+      setStatus("is-closed", "Closed", "opens 9:00am tomorrow");
     }
   }
   getSydneyStatus();
