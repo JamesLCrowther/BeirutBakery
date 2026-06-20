@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beirut Bakery — Granville, NSW</title>
+<meta name="description" content="Family owned Lebanese bakery in Granville, NSW. Fresh white and wholemeal flatbread, baked daily for over 40 years.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --charcoal: #221C18;
+    --charcoal-soft: #2C241F;
+    --charcoal-soft-2: #352C25;
+    --line: #4A3F35;
+    --semolina: #F2E6CC;
+    --semolina-dim: #C9BBA0;
+    --gold: #CE9A4A;
+    --gold-bright: #E3B768;
+    --red: #9C3B2E;
+    --red-bright: #C04C3B;
+    --green: #6C7F5C;
+    --font-display: "Reem Kufi", sans-serif;
+    --font-body: "Cairo", sans-serif;
+    --container: 1140px;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+  }
+
+  body{
+    margin: 0;
+    background: var(--charcoal);
+    color: var(--semolina);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img, svg{ display:block; max-width:100%; }
+
+  a{ color: var(--gold-bright); text-decoration: none; }
+  a:hover{ text-decoration: underline; }
+
+  :focus-visible{
+    outline: 2px solid var(--gold-bright);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  h1,h2,h3{
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    margin: 0 0 0.5em;
+    color: var(--semolina);
+  }
+
+  h1{ font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.08; }
+  h2{ font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
+  h3{ font-size: 1.3rem; }
+
+  p{ margin: 0 0 1em; color: var(--semolina-dim); }
+
+  .container{
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .eyebrow{
+    font-family: var(--font-display);
+    color: var(--gold-bright);
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 1.1em;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 24px;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.97rem;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn:hover{ transform: translateY(-2px); text-decoration: none; }
+  .btn-primary{ background: var(--red); color: var(--semolina); }
+  .btn-primary:hover{ background: var(--red-bright); }
+  .btn-ghost{ background: transparent; border-color: var(--line); color: var(--semolina); }
+  .btn-ghost:hover{ border-color: var(--gold); background: var(--charcoal-soft); }
+  .btn-call{ background: var(--charcoal-soft-2); color: var(--semolina); padding: 9px 18px; font-size: 0.9rem; }
+  .btn-call:hover{ background: var(--gold); color: var(--charcoal); }
+
+  /* ---------- Header ---------- */
+  .site-header{
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(34,28,24,0.88);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    transition: padding 0.25s ease;
+  }
+  .header-inner{
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    transition: padding 0.25s ease;
+  }
+  .site-header.scrolled .header-inner{ padding: 11px 24px; }
+
+  .brand{ display: flex; align-items: center; gap: 12px; }
+  .brand-mark{ width: 34px; height: 34px; flex-shrink: 0; }
+  .brand-text{ display: flex; flex-direction: column; line-height: 1.1; }
+  .brand-ar{ font-family: var(--font-display); font-size: 0.78rem; color: var(--gold-bright); }
+  .brand-en{ font-family: var(--font-display); font-size: 1.15rem; color: var(--semolina); }
+  .brand:hover{ text-decoration: none; }
+
+  .site-nav{ display: flex; gap: 28px; }
+  .site-nav a{ color: var(--semolina-dim); font-weight: 600; font-size: 0.95rem; }
+  .site-nav a:hover{ color: var(--gold-bright); text-decoration: none; }
+
+  .header-actions{ display: flex; align-items: center; gap: 14px; }
+
+  .status-badge{
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.82rem;
+    color: var(--semolina-dim);
+    white-space: nowrap;
+  }
+  .status-badge .dot{
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--semolina-dim);
+    flex-shrink: 0;
+  }
+  .status-badge.is-open .dot{ background: var(--green); box-shadow: 0 0 0 3px rgba(108,127,92,0.25); }
+  .status-badge.is-closed .dot{ background: var(--red-bright); box-shadow: 0 0 0 3px rgba(192,76,59,0.2); }
+
+  .nav-toggle{
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 38px; height: 38px;
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .nav-toggle span{ height: 2px; width: 18px; background: var(--semolina); margin: 0 auto; border-radius: 1px; }
+
+  @media (max-width: 820px){
+    .site-nav{
+      position: absolute;
+      top: 100%; left: 0; right: 0;
+      background: var(--charcoal-soft);
+      border-bottom: 1px solid var(--line);
+      flex-direction: column;
+      gap: 0;
+      padding: 8px 0;
+      display: none;
+    }
+    .site-nav.open{ display: flex; }
+    .site-nav a{ padding: 12px 24px; }
+    .nav-toggle{ display: flex; }
+    .btn-call{ display: none; }
+  }
+
+  /* ---------- Ticker ---------- */
+  .ticker-wrap{
+    background: var(--charcoal-soft-2);
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+    padding: 9px 0;
+  }
+  .ticker{ display: flex; }
+  .ticker-track{
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    white-space: nowrap;
+    animation: ticker-scroll 38s linear infinite;
+    padding-right: 48px;
+  }
+  .ticker-wrap:hover .ticker-track{ animation-play-state: paused; }
+  .ticker-item{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--semolina-dim);
+  }
+  .ticker-item::before{ content: "✶"; color: var(--gold); font-size: 0.8em; }
+  @keyframes ticker-scroll{
+    from{ transform: translateX(0); }
+    to{ transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ticker-track{ animation: none; flex-wrap: wrap; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{ padding: 76px 0 60px; }
+  .hero-inner{
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .hero h1{ color: var(--semolina); }
+  .hero h1 .accent{ color: var(--gold-bright); }
+  .lede{ font-size: 1.08rem; max-width: 480px; }
+  .hero-actions{ display: flex; gap: 14px; flex-wrap: wrap; margin-top: 1.6em; }
+
+  .hero-art{ position: relative; display: flex; flex-direction: column; align-items: center; }
+  .hero-art svg{ width: min(100%, 360px); cursor: pointer; }
+  .hero-art-caption{
+    font-size: 0.82rem;
+    color: var(--semolina-dim);
+    margin-top: 10px;
+    opacity: 0.75;
+  }
+
+  #loaf-group{ transform-origin: center; animation: breathe 4.2s ease-in-out infinite; }
+  @keyframes breathe{
+    0%, 100%{ transform: scaleY(1) scaleX(1); }
+    50%{ transform: scaleY(1.07) scaleX(1.02); }
+  }
+  .steam-path{ animation: steam-fade 4.2s ease-in-out infinite; transform-origin: bottom center; }
+  .steam-path.s2{ animation-delay: 0.6s; }
+  .steam-path.s3{ animation-delay: 1.2s; }
+  @keyframes steam-fade{
+    0%{ opacity: 0; transform: translateY(0) scaleY(0.8); }
+    35%{ opacity: 0.55; }
+    100%{ opacity: 0; transform: translateY(-14px) scaleY(1.15); }
+  }
+  #bread-svg.poof #loaf-group{ animation: none; }
+  #bread-svg.poof #loaf-group{ transform: scale(1.16); transition: transform 0.18s ease-out; }
+  @media (prefers-reduced-motion: reduce){
+    #loaf-group, .steam-path{ animation: none; }
+  }
+
+  .crumb{
+    position: absolute;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold-bright);
+    pointer-events: none;
+    animation: crumb-float 0.9s ease-out forwards;
+  }
+  @keyframes crumb-float{
+    0%{ opacity: 1; transform: translate(0,0) scale(1); }
+    100%{ opacity: 0; transform: translate(var(--dx), -70px) scale(0.4); }
+  }
+
+  /* ---------- Tile divider ---------- */
+  .tile-divider{ line-height: 0; opacity: 0.9; }
+  .tile-divider svg{ width: 100%; height: 32px; display: block; }
+
+  /* ---------- Section basics ---------- */
+  section{ padding: 84px 0; }
+  .section-head{ max-width: 640px; margin-bottom: 44px; }
+  .section-sub{ font-size: 1.02rem; }
+
+  /* ---------- Products ---------- */
+  .product-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .product-card{
+    background: var(--charcoal-soft);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 36px 32px;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+  }
+  .product-card:hover{ border-color: var(--gold); transform: translateY(-4px); }
+  .bread-icon{ width: 64px; height: 64px; margin-bottom: 18px; }
+
+  /* ---------- Heritage timeline ---------- */
+  .timeline{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .timeline-item{
+    border-left: 2px solid var(--gold);
+    padding-left: 20px;
+  }
+  .t-year{
+    display: block;
+    font-family: var(--font-display);
+    color: var(--gold-bright);
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+  }
+
+  /* ---------- Testimonial ---------- */
+  .testimonial-card{
+    background: var(--charcoal-soft);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 44px;
+    max-width: 720px;
+  }
+  blockquote{ margin: 0 0 18px; }
+  blockquote p{
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--semolina);
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+  blockquote footer{ color: var(--gold-bright); font-size: 0.9rem; font-weight: 600; }
+  .owner-reply{
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+    font-size: 0.95rem;
+    margin: 0;
+  }
+  .reply-tag{ color: var(--green); font-weight: 700; }
+
+  /* ---------- Find us ---------- */
+  .find-us-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .hours-table{
+    width: 100%;
+    border-collapse: collapse;
+    margin: 22px 0;
+  }
+  .hours-table tr{ border-bottom: 1px solid var(--line); }
+  .hours-table th, .hours-table td{
+    text-align: left;
+    padding: 11px 0;
+    font-weight: 400;
+    color: var(--semolina-dim);
+  }
+  .hours-table th{ color: var(--semolina); font-weight: 600; width: 40%; }
+  .hours-note{ font-size: 0.88rem; opacity: 0.85; }
+  .find-us-actions{ display: flex; gap: 14px; flex-wrap: wrap; margin-top: 1.4em; }
+
+  .find-us-map{
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    height: 100%;
+    min-height: 320px;
+  }
+  .find-us-map iframe{ width: 100%; height: 100%; min-height: 320px; border: 0; filter: grayscale(0.15) contrast(1.05); }
+
+  /* ---------- Reveal animation ---------- */
+  .reveal{ opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in-view{ opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ---------- Footer ---------- */
+  .site-footer{
+    border-top: 1px solid var(--line);
+    padding: 48px 0 32px;
+    background: var(--charcoal-soft);
+  }
+  .footer-inner{
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .footer-inner p{ margin: 0 0 6px; font-size: 0.92rem; }
+  .footer-note{ color: var(--semolina-dim); font-size: 0.85rem; align-self: flex-end; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px){
+    .hero-inner{ grid-template-columns: 1fr; text-align: center; }
+    .hero-art{ order: -1; }
+    .lede{ margin: 0 auto 1em; }
+    .hero-actions{ justify-content: center; }
+    .product-grid{ grid-template-columns: 1fr; }
+    .timeline{ grid-template-columns: 1fr; }
+    .find-us-grid{ grid-template-columns: 1fr; }
+    .footer-inner{ flex-direction: column; }
+    .footer-note{ align-self: flex-start; }
+  }
+  @media (max-width: 480px){
+    section{ padding: 56px 0; }
+    .hero{ padding: 56px 0 40px; }
+    .testimonial-card{ padding: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <ellipse cx="20" cy="22" rx="15" ry="11" fill="#CE9A4A"/>
+        <ellipse cx="20" cy="22" rx="15" ry="11" fill="none" stroke="#221C18" stroke-width="1" opacity="0.3"/>
+        <circle cx="14" cy="19" r="1.2" fill="#221C18" opacity="0.35"/>
+        <circle cx="24" cy="17" r="1" fill="#221C18" opacity="0.3"/>
+        <circle cx="19" cy="26" r="1" fill="#221C18" opacity="0.3"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-ar">مخبز بيروت</span>
+        <span class="brand-en">Beirut Bakery</span>
+      </span>
+    </a>
+    <nav class="site-nav" id="site-nav">
+      <a href="#bread">Bread</a>
+      <a href="#story">Story</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#find-us">Find us</a>
+    </nav>
+    <div class="header-actions">
+      <span class="status-badge" id="status-badge"><span class="dot"></span><span id="status-text">Checking hours…</span></span>
+      <a class="btn btn-call" href="tel:+61296379635">Call</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="ticker-wrap" aria-label="Latest notices from the bakery">
+  <div class="ticker">
+    <div class="ticker-track" id="ticker-track"></div>
+  </div>
+</div>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">مخبز بيروت — Family owned since the 1980s</p>
+        <h1>Bread that puffs,<br>then settles <span class="accent">soft</span>.</h1>
+        <p class="lede">Every morning in Granville we bake the thin, round Lebanese flatbread our family has made for over 40 years — white and wholemeal, straight from a hot oven into your bag.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="tel:+61296379635">Call (02) 9637 9635</a>
+          <a class="btn btn-ghost" href="#find-us">Get directions</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg id="bread-svg" viewBox="0 0 240 220" aria-label="Illustration of a round Lebanese flatbread puffing with steam">
+          <path class="steam-path s1" d="M95 70 C90 55, 105 50, 100 36" stroke="#C9BBA0" stroke-width="3" fill="none" stroke-linecap="round" opacity="0"/>
+          <path class="steam-path s2" d="M120 64 C115 48, 130 44, 125 28" stroke="#C9BBA0" stroke-width="3" fill="none" stroke-linecap="round" opacity="0"/>
+          <path class="steam-path s3" d="M145 70 C140 55, 155 50, 150 36" stroke="#C9BBA0" stroke-width="3" fill="none" stroke-linecap="round" opacity="0"/>
+          <g id="loaf-group">
+            <ellipse cx="120" cy="140" rx="92" ry="60" fill="#CE9A4A"/>
+            <ellipse cx="120" cy="140" rx="92" ry="60" fill="none" stroke="#9C3B2E" stroke-width="2" opacity="0.25"/>
+            <ellipse cx="120" cy="132" rx="78" ry="48" fill="#E3B768" opacity="0.55"/>
+            <circle cx="86" cy="118" r="3.5" fill="#9C3B2E" opacity="0.3"/>
+            <circle cx="150" cy="124" r="3" fill="#9C3B2E" opacity="0.28"/>
+            <circle cx="118" cy="100" r="3" fill="#9C3B2E" opacity="0.3"/>
+            <circle cx="70" cy="148" r="2.5" fill="#9C3B2E" opacity="0.25"/>
+            <circle cx="160" cy="155" r="2.5" fill="#9C3B2E" opacity="0.25"/>
+            <circle cx="135" cy="160" r="2.5" fill="#9C3B2E" opacity="0.22"/>
+          </g>
+        </svg>
+        <p class="hero-art-caption">Tap the bread.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="tile-divider" aria-hidden="true">
+    <svg viewBox="0 0 800 32" preserveAspectRatio="none">
+      <defs>
+        <pattern id="tilePattern1" width="32" height="32" patternUnits="userSpaceOnUse">
+          <path d="M16 2 L30 16 L16 30 L2 16 Z" fill="none" stroke="#4A3F35" stroke-width="1"/>
+          <circle cx="16" cy="16" r="2.5" fill="#CE9A4A" opacity="0.6"/>
+        </pattern>
+      </defs>
+      <rect width="800" height="32" fill="url(#tilePattern1)"/>
+    </svg>
+  </div>
+
+  <section class="products" id="bread">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Two breads, one oven</h2>
+        <p class="section-sub">No fillings, no flavours, no shortcuts. Just dough, a hot stone floor, and forty years of knowing exactly when to pull it.</p>
+      </div>
+      <div class="product-grid">
+        <article class="product-card reveal">
+          <svg class="bread-icon" viewBox="0 0 64 64" aria-hidden="true">
+            <ellipse cx="32" cy="34" rx="26" ry="17" fill="#F2E6CC"/>
+            <ellipse cx="32" cy="34" rx="26" ry="17" fill="none" stroke="#CE9A4A" stroke-width="2"/>
+          </svg>
+          <h3>White</h3>
+          <p>Soft, light, ready in seconds. The everyday loaf for wraps, dips and the school lunchbox.</p>
+        </article>
+        <article class="product-card reveal">
+          <svg class="bread-icon" viewBox="0 0 64 64" aria-hidden="true">
+            <ellipse cx="32" cy="34" rx="26" ry="17" fill="#C9A36A"/>
+            <ellipse cx="32" cy="34" rx="26" ry="17" fill="none" stroke="#9C3B2E" stroke-width="2"/>
+            <circle cx="22" cy="28" r="1.6" fill="#221C18" opacity="0.4"/>
+            <circle cx="40" cy="30" r="1.4" fill="#221C18" opacity="0.35"/>
+            <circle cx="32" cy="40" r="1.4" fill="#221C18" opacity="0.35"/>
+            <circle cx="24" cy="40" r="1.2" fill="#221C18" opacity="0.3"/>
+          </svg>
+          <h3>Wholemeal</h3>
+          <p>The same puff, the heartier crumb. Baked daily for customers who want their bread to do more.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="tile-divider" aria-hidden="true">
+    <svg viewBox="0 0 800 32" preserveAspectRatio="none">
+      <rect width="800" height="32" fill="url(#tilePattern1)"/>
+    </svg>
+  </div>
+
+  <section class="heritage" id="story">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Forty years in one oven</h2>
+        <p class="section-sub">A small, family-run bakery — same recipe, same hands, six days a week.</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <span class="t-year">1980s</span>
+          <p>Opened on South St, Granville, baking the bread the family grew up with in Lebanon.</p>
+        </div>
+        <div class="timeline-item reveal">
+          <span class="t-year">Since</span>
+          <p>Word got around. Regulars started buying by the bag, not the loaf — and never really stopped.</p>
+        </div>
+        <div class="timeline-item reveal">
+          <span class="t-year">Today</span>
+          <p>Same family, same oven, two breads. Open Sunday to Friday, closed Saturdays.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="tile-divider" aria-hidden="true">
+    <svg viewBox="0 0 800 32" preserveAspectRatio="none">
+      <rect width="800" height="32" fill="url(#tilePattern1)"/>
+    </svg>
+  </div>
+
+  <section class="testimonial" id="reviews">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>From the counter</h2>
+      </div>
+      <div class="testimonial-card reveal">
+        <blockquote>
+          <p>"Your Lebanese bread is the best, so fresh and tasty."</p>
+          <footer>— John Cooper, customer</footer>
+        </blockquote>
+        <p class="owner-reply"><span class="reply-tag">Beirut Bakery replied:</span> "Thank you for your support. Enjoy!"</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="tile-divider" aria-hidden="true">
+    <svg viewBox="0 0 800 32" preserveAspectRatio="none">
+      <rect width="800" height="32" fill="url(#tilePattern1)"/>
+    </svg>
+  </div>
+
+  <section class="find-us" id="find-us">
+    <div class="container">
+      <div class="find-us-grid">
+        <div class="find-us-info reveal">
+          <h2>Find us</h2>
+          <p>66 South St, Granville NSW 2142 — up the driveway, around the back. Look for the line at the counter window, not a shopfront sign.</p>
+          <table class="hours-table">
+            <tr><th>Sunday – Friday</th><td>9:00 am – 9:30 pm</td></tr>
+            <tr><th>Saturday</th><td>Closed</td></tr>
+          </table>
+          <p class="hours-note">Hours can shift around public holidays and extreme heat — check the notices above before you drive over.</p>
+          <div class="find-us-actions">
+            <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=66+South+St,+Granville+NSW+2142">Get directions</a>
+            <a class="btn btn-ghost" href="mailto:beirutbakeryptyltd@gmail.com">Email us</a>
+          </div>
+        </div>
+        <div class="find-us-map reveal">
+          <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=66+South+St,+Granville+NSW+2142&output=embed"
+            title="Map showing Beirut Bakery at 66 South St, Granville NSW 2142"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="brand-en" style="font-family: var(--font-display); font-size:1.1rem;">Beirut Bakery</p>
+      <p>66 South St, Granville NSW 2142</p>
+      <p><a href="tel:+61296379635">(02) 9637 9635</a></p>
+      <p><a href="mailto:beirutbakeryptyltd@gmail.com">beirutbakeryptyltd@gmail.com</a></p>
+    </div>
+    <p class="footer-note">Family owned and baked fresh since the 1980s. © <span id="year"></span> Beirut Bakery.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---------- Footer year ----------
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // ---------- Mobile nav toggle ----------
+  var navToggle = document.getElementById("nav-toggle");
+  var siteNav = document.getElementById("site-nav");
+  navToggle.addEventListener("click", function(){
+    var isOpen = siteNav.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  });
+  siteNav.querySelectorAll("a").forEach(function(link){
+    link.addEventListener("click", function(){
+      siteNav.classList.remove("open");
+      navToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  // ---------- Header condense on scroll ----------
+  var header = document.getElementById("site-header");
+  window.addEventListener("scroll", function(){
+    header.classList.toggle("scrolled", window.scrollY > 12);
+  }, { passive: true });
+
+  // ---------- Notices ticker ----------
+  var notices = [
+    "Council works on South St — we are open, just let the traffic controllers wave you through.",
+    "Long weekend hours: Sunday open, Monday closed.",
+    "Closed Good Friday, reopening the following Tuesday.",
+    "On extreme heat days (40°C+) we may close early — call ahead before you drive over.",
+    "Open Sunday to Friday, 9:00am – 9:30pm. Closed Saturdays."
+  ];
+  var track = document.getElementById("ticker-track");
+  var html = "";
+  for (var pass = 0; pass < 2; pass++){
+    notices.forEach(function(n){
+      html += '<span class="ticker-item">' + n + "</span>";
+    });
+  }
+  track.innerHTML = html;
+
+  // ---------- Live open/closed status (Australia/Sydney) ----------
+  function getSydneyStatus(){
+    var fmt = new Intl.DateTimeFormat("en-AU", {
+      timeZone: "Australia/Sydney",
+      weekday: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false
+    });
+    var parts = fmt.formatToParts(new Date());
+    var weekday, hour, minute;
+    parts.forEach(function(p){
+      if (p.type === "weekday") weekday = p.value;
+      if (p.type === "hour") hour = parseInt(p.value, 10);
+      if (p.type === "minute") minute = parseInt(p.value, 10);
+    });
+    if (hour === 24) hour = 0;
+    var minutesNow = hour * 60 + minute;
+    var openMin = 9 * 60;
+    var closeMin = 21 * 60 + 30;
+
+    var badge = document.getElementById("status-badge");
+    var text = document.getElementById("status-text");
+
+    if (weekday === "Sat"){
+      badge.className = "status-badge is-closed";
+      text.textContent = "Closed today · opens tomorrow 9:00am";
+      return;
+    }
+    if (minutesNow >= openMin && minutesNow < closeMin){
+      badge.className = "status-badge is-open";
+      text.textContent = "Open now · until 9:30pm";
+    } else {
+      badge.className = "status-badge is-closed";
+      text.textContent = minutesNow < openMin ? "Closed · opens 9:00am" : "Closed · opens 9:00am tomorrow";
+    }
+  }
+  getSydneyStatus();
+  setInterval(getSydneyStatus, 60000);
+
+  // ---------- Scroll reveal ----------
+  if ("IntersectionObserver" in window){
+    var revealEls = document.querySelectorAll(".reveal");
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          entry.target.classList.add("in-view");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(function(el){ observer.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in-view"); });
+  }
+
+  // ---------- Hero bread interaction ----------
+  var breadSvg = document.getElementById("bread-svg");
+  var heroArt = document.querySelector(".hero-art");
+  breadSvg.addEventListener("click", function(){
+    breadSvg.classList.add("poof");
+    spawnCrumbs();
+    setTimeout(function(){ breadSvg.classList.remove("poof"); }, 320);
+  });
+  breadSvg.addEventListener("keypress", function(e){
+    if (e.key === "Enter" || e.key === " ") breadSvg.dispatchEvent(new Event("click"));
+  });
+
+  function spawnCrumbs(){
+    var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+    var rect = breadSvg.getBoundingClientRect();
+    var heroRect = heroArt.getBoundingClientRect();
+    var originX = rect.left - heroRect.left + rect.width / 2;
+    var originY = rect.top - heroRect.top + rect.height / 2;
+    for (var i = 0; i < 6; i++){
+      var crumb = document.createElement("span");
+      crumb.className = "crumb";
+      var dx = (Math.random() - 0.5) * 90;
+      crumb.style.setProperty("--dx", dx + "px");
+      crumb.style.left = (originX + (Math.random() - 0.5) * 40) + "px";
+      crumb.style.top = (originY) + "px";
+      heroArt.appendChild(crumb);
+      (function(c){
+        setTimeout(function(){ c.remove(); }, 950);
+      })(crumb);
+    }
+  }
+})();
+</script>
+
+</body>
+</html>
